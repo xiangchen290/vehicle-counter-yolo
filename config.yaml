@@ -1,0 +1,44 @@
+# 车辆计数系统配置文件
+# 基于 Ultralytics YOLOv8 在开源项目基础上做的功能扩展
+
+# 模型权重路径（本地 CPU 推理，避免联网重复下载）
+model: models/yolov8n.pt
+
+# 输入源：图片 / 视频文件路径，或 0 表示摄像头
+# 图片: data/bus.png ; 视频: data/traffic.mp4 / data/synthetic_traffic.mp4
+source: data/traffic.mp4
+
+# 输出目录
+output_dir: output
+
+# 置信度与 IOU 阈值
+confidence: 0.35
+iou: 0.50
+
+# 检测线（计数触发线）。格式为横向直线: [x1, y1, x2, y2]
+# 车辆目标中心从线的一侧穿越到另一侧时计数一次。
+# 注意：坐标基于 resize 缩放后的画面尺寸。
+count_line: [0, 295, 1278, 295]
+
+# 跟踪保留帧数：目标丢失后最多继续保留多少帧 ID
+track_buffer: 30
+
+# 计入统计的 COCO 类别（车辆相关）
+# COCO: 2=car, 3=motorcycle, 5=bus, 7=truck
+vehicle_classes: [2, 3, 5, 7]
+
+# 车型显示名称映射
+class_names:
+  2: car
+  3: motorcycle
+  5: bus
+  7: truck
+
+# 画面缩放（CPU 推理时可缩小以提速；1.0 表示原始尺寸）
+resize: 0.5
+
+# 抽帧步长：每隔几帧推理一次（1=逐帧，2=隔一帧，视频提速用）
+frame_stride: 2
+
+# 是否在窗口中实时显示画面（无显示器/纯命令行环境设为 false）
+show_window: false

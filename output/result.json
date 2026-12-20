@@ -1,0 +1,18 @@
+{
+  "total": 35,
+  "by_class": {
+    "car": {
+      "up": 23,
+      "down": 10
+    },
+    "bus": {
+      "up": 1,
+      "down": 0
+    },
+    "truck": {
+      "up": 0,
+      "down": 1
+    }
+  },
+  "frames": 1162
+}

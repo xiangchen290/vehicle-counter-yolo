@@ -1,0 +1,28 @@
+# Python 虚拟环境
+.venv/
+venv/
+env/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 模型权重（体积大，不纳入 git；README 说明获取方式）
+models/*.pt
+
+# 视频素材与标注视频（体积大，不纳入 git；抽检图与 JSON 结果保留）
+data/*.mp4
+output/*.mp4
+
+# 运行中间产物按需保留；忽略系统与编辑器文件
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# 摄像头预览等临时文件
+data/cam_preview.png
+data/*.tmp
