@@ -4,8 +4,8 @@
 # 模型权重路径（本地 CPU 推理，避免联网重复下载）
 model: models/yolov8n.pt
 
-# 输入源：图片 / 视频文件路径，或 0 表示摄像头
-# 图片: data/bus.png ; 视频: data/traffic.mp4 / data/synthetic_traffic.mp4
+# 输入源：视频文件路径，或 0 表示摄像头
+# 视频: data/traffic.mp4
 source: data/traffic.mp4
 
 # 输出目录

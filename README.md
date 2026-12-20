@@ -8,7 +8,7 @@
 - **跨帧跟踪**：采用 ByteTrack 多目标跟踪器，为同一车辆在连续帧间保持稳定 ID，避免重复计数。
 - **越线计数**：画面中绘制一条计数触发线，当车辆目标中心从线的一侧穿越到另一侧时计数一次，并记录行驶方向（上行 / 下行）。
 - **分类统计**：按车型汇总数量，在画面顶部实时显示总数与分车型、分方向统计；运行结束后输出 JSON 结果文件。
-- **结果导出**：图片输入输出标注图 `output/counted.jpg`；视频/摄像头输入输出标注视频 `output/counted.mp4` 与统计结果 `output/result.json`。
+- **结果导出**：视频/摄像头输入输出标注视频 `output/counted.mp4` 与统计结果 `output/result.json`。
 
 ## 2. 环境信息
 
@@ -31,10 +31,8 @@ vehicle-counter-yolo/
 ├── models/
 │   └── yolov8n.pt          # YOLOv8n 权重（本地离线加载）
 ├── data/
-│   ├── bus.png             # 示例图片
 │   └── traffic.mp4        # 真实道路车流演示视频
-├── output/                 # 运行产物：标注图/标注视频/result.json
-├── make_synthetic_video.py # 备用：合成测试视频脚本（链路自检用）
+├── output/                 # 运行产物：标注视频/result.json
 └── docs/
     └── 实验报告.md
 ```
@@ -57,14 +55,7 @@ pip install -r requirements.txt
 权重文件已置于 `models/yolov8n.pt`。若需重新下载，可在 GitHub  Release 获取：
 `https://github.com/ultralytics/assets/releases`（国内网络可经 GitHub 代理镜像下载）。
 
-### 4.3 运行图片计数
-
-```powershell
-python vehicle_counter.py --config config.yaml
-```
-配置文件中 `source: data/bus.png` 为图片输入，结果输出到 `output/counted.jpg`。
-
-### 4.4 运行视频 / 摄像头计数
+### 4.3 运行视频 / 摄像头计数
 
 把待统计的车流视频放到 `data/` 目录（例如 `data/traffic.mp4`），再把 `config.yaml` 中的 `source` 改为：
 
@@ -72,6 +63,10 @@ python vehicle_counter.py --config config.yaml
 - 摄像头编号：`0`
 
 > 说明：`data/traffic.mp4` 为本项目使用的真实道路车流视频；如需更换素材，把新的车流 mp4 放入 `data/`，并将 `source` 指向对应文件即可。
+
+```powershell
+python vehicle_counter.py --config config.yaml
+```
 
 ```powershell
 python vehicle_counter.py --config config.yaml
